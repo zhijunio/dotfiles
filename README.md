@@ -4,7 +4,7 @@
 
 ## 功能
 
-- 通过 SDKMAN 管理 Java 和 Maven，Homebrew 管理 Node
+- 通过 SDKMAN 管理 Java 和 Maven，Homebrew 管理 Node 和 Python 3.13
 - 通过 `Brewfile` 安装 Homebrew formula 和 cask
 - 通过 bootstrap.sh 管理 Git、Zsh、Maven 配置的 symlink
 - 通过 Bitwarden 恢复 SSH 私钥、rclone 配置和 `.env`

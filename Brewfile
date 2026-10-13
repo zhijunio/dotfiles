@@ -19,6 +19,8 @@ brew "ffmpeg-full"
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Python runtime
+brew "python@3.13"
 # GNU Privacy Guard (OpenPGP)
 brew "gnupg"
 # Like cURL, but for gRPC
