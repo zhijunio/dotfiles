@@ -55,6 +55,6 @@ alias j17='mise shell java@oracle-graalvm-17'
 alias j21='mise shell java@oracle-graalvm-21'
 alias j25='mise shell java@oracle-graalvm-25'
 
-alias cc='CODEX_HOME="$HOME/.codex-chensoul" codex'
-alias cd='CODEX_HOME="$HOME/.codex-company" codex'
+alias codec='CODEX_HOME="$HOME/.codex-chensoul" codex'
+alias coded='CODEX_HOME="$HOME/.codex-company" codex'
 
