@@ -1,0 +1,19 @@
+[settings]
+idiomatic_version_file_enable_tools = ["java"]
+
+[tool_alias]
+# Use the npm distribution because the aqua release archives fail to unpack on this machine.
+pnpm = "npm:pnpm"
+
+[tools]
+# First entry is the active Java.
+java = ["oracle-graalvm-25.0.5.0.3", "oracle-graalvm-17.0.12", "oracle-graalvm-21.0.12.1.1", "zulu-8"]
+maven = "3.10.2"
+gradle = "latest"
+python = "3.15"
+rust = "stable"
+uv = "0.13.7"
+node = "26"
+pnpm = "latest"
+bun = "latest"
+fnox = { version = "latest", workflow = "release.yml" }

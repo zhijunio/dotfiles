@@ -120,39 +120,41 @@ function clean_idea() {
 
 # 清理构建产物
 function clean_build() {
-    local dry_run=false
-    if [ "$1" = "-n" ] || [ "$1" = "--dry-run" ]; then
-        dry_run=true
-    fi
-
-    if [ "$(pwd -P)" = "/" ]; then
-        echo "cleanup: refuse to run at filesystem root" >&2
+    local root
+    root="$(pwd -P)" || return 1
+    if [[ "$root" == "/" ]]; then
+        echo "clean_build: refuse to run at filesystem root" >&2
         return 1
     fi
 
-    local dirs_to_clean="node_modules target build dist out .next __pycache__ .pytest_cache .mypy_cache .gradle .turbo coverage .nuxt venv .venv Pods"
+    local -a directory_action file_action
+    case "$#:${1:-}" in
+        0:)
+            directory_action=(-exec /bin/rm -rf {} +)
+            file_action=(-exec /bin/rm -f {} +)
+            ;;
+        1:-n|1:--dry-run)
+            directory_action=(-print)
+            file_action=(-print)
+            ;;
+        *)
+            echo "Usage: clean_build [-n|--dry-run]" >&2
+            return 2
+            ;;
+    esac
 
-    if [ "$dry_run" = true ]; then
-        echo "cleanup: dry-run (won't delete):"
-        for dir in $dirs_to_clean; do
-            find . -type d -name "$dir" -prune -print 2>/dev/null | while read -r d; do
-                [[ "$d" != */.git/* ]] && echo "$d"
-            done
-        done
-        return 0
+    /usr/bin/find . \
+        -type d -name .git -prune -o \
+        -type d \( -name node_modules -o -name target -o -name build -o -name dist \
+            -o -name out -o -name .next -o -name __pycache__ -o -name .pytest_cache \
+            -o -name .mypy_cache -o -name .gradle -o -name .turbo -o -name coverage \
+            -o -name .nuxt -o -name venv -o -name .venv -o -name Pods \) \
+            -prune "${directory_action[@]}" -o \
+        -type f \( -name .DS_Store -o -name '*.log' \) "${file_action[@]}" || return 1
+
+    if (( $# == 0 )); then
+        echo "clean_build: done"
     fi
-
-    for dir in $dirs_to_clean; do
-        find . -type d -name "$dir" -prune -print 2>/dev/null | while read -r d; do
-            [[ "$d" != */.git/* ]] && rm -rf "$d" 2>/dev/null
-        done
-    done
-
-    find . -type f \( -name ".DS_Store" -o -name "*.log" \) -print 2>/dev/null | while read -r f; do
-        [[ "$f" != */.git/* ]] && rm -f "$f" 2>/dev/null
-    done
-
-    echo "cleanup: done"
 }
 
 # 拉取代码

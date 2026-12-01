@@ -5,8 +5,6 @@ brew "aliyunpan"
 # Plugin manager for zsh, inspired by oh-my-zsh and vundle
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
-# Secure and free password manager for all of your devices
-brew "bitwarden-cli"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Isolated development environments using Docker
@@ -19,8 +17,6 @@ brew "ffmpeg-full"
 brew "gh"
 # Distributed revision control system
 brew "git"
-# Python runtime
-brew "python@3.13"
 # GNU Privacy Guard (OpenPGP)
 brew "gnupg"
 # Like cURL, but for gRPC
@@ -31,8 +27,6 @@ brew "hey"
 brew "imagemagick-full"
 # Postgres C API library
 brew "libpq"
-# JavaScript runtime
-brew "node"
 # Deep clean and optimize your Mac
 brew "mole"
 # Tools for one-time password authentication systems
